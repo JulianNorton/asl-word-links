@@ -1,53 +1,227 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ASL word links (Handspeak)</title>
-<style>body{font:16px/1.6 system-ui,sans-serif;max-width:640px;margin:2rem auto;padding:0 1rem}ul{columns:2;padding-left:1.2rem}</style></head>
-<body><h1>ASL word links</h1><p>Handspeak dictionary entries for each word.</p><ul>
-<li><a href="https://www.handspeak.com/word/54/">Agree</a></li>
-<li><a href="https://www.handspeak.com/word/172/">Because</a></li>
-<li><a href="https://www.handspeak.com/word/3118/">Burden</a></li>
-<li><a href="https://www.handspeak.com/word/537/">Day</a></li>
-<li><a href="https://www.handspeak.com/word/584/">Disagree</a></li>
-<li><a href="https://www.handspeak.com/word/1208/">Don&#39;t Know</a></li>
-<li><a href="https://www.handspeak.com/word/3251/">Enemy</a></li>
-<li><a href="https://www.handspeak.com/word/693/">Evening</a></li>
-<li><a href="https://www.handspeak.com/word/844/">For</a></li>
-<li><a href="https://www.handspeak.com/word/4917/">Forget</a></li>
-<li><a href="https://www.handspeak.com/word/865/">Friend</a></li>
-<li><a href="https://www.handspeak.com/word/885/">Future</a></li>
-<li><a href="https://www.handspeak.com/word/1052/">Hope</a></li>
-<li><a href="https://www.handspeak.com/word/1064/">Hour</a></li>
-<li><a href="https://www.handspeak.com/word/1088/">Idea</a></li>
-<li><a href="https://www.handspeak.com/word/1207/">Know</a></li>
-<li><a href="https://www.handspeak.com/word/1364/">Mean</a></li>
-<li><a href="https://www.handspeak.com/word/1375/">Memorize</a></li>
-<li><a href="https://www.handspeak.com/word/1385/">Mind</a></li>
-<li><a href="https://www.handspeak.com/word/1392/">Minute</a></li>
-<li><a href="https://www.handspeak.com/word/1398/">Misunderstand</a></li>
-<li><a href="https://www.handspeak.com/word/1417/">Month</a></li>
-<li><a href="https://www.handspeak.com/word/1436/">Morning</a></li>
-<li><a href="https://www.handspeak.com/word/1492/">Night</a></li>
-<li><a href="https://www.handspeak.com/word/1501/">Noon</a></li>
-<li><a href="https://www.handspeak.com/word/1521/">Now</a></li>
-<li><a href="https://www.handspeak.com/word/1562/">Opinion</a></li>
-<li><a href="https://www.handspeak.com/word/2713/">Past</a></li>
-<li><a href="https://www.handspeak.com/word/1629/">Philosophy</a></li>
-<li><a href="https://www.handspeak.com/word/3736/">Pressure</a></li>
-<li><a href="https://www.handspeak.com/word/1721/">Problem</a></li>
-<li><a href="https://www.handspeak.com/word/3974/">Reason</a></li>
-<li><a href="https://www.handspeak.com/word/1797/">Remember</a></li>
-<li><a href="https://www.handspeak.com/word/4263/">Remind</a></li>
-<li><a href="https://www.handspeak.com/word/2201/">Think</a></li>
-<li><a href="https://www.handspeak.com/word/2223/">Time</a></li>
-<li><a href="https://www.handspeak.com/word/2939/">Today</a></li>
-<li><a href="https://www.handspeak.com/word/2233/">Tomorrow</a></li>
-<li><a href="https://www.handspeak.com/word/2292/">Understand</a></li>
-<li><a href="https://www.handspeak.com/word/2370/">Week</a></li>
-<li><a href="https://www.handspeak.com/word/2409/">Wise</a></li>
-<li><a href="https://www.handspeak.com/word/2428/">Worry</a></li>
-<li><a href="https://www.handspeak.com/word/2439/">Year</a></li>
-<li><a href="https://www.handspeak.com/word/2444/">Yesterday</a></li>
-<li><a href="https://www.handspeak.com/word/2420/">Wonder</a></li>
-<li><a href="https://www.handspeak.com/word/455/">Concept</a></li>
-<li><a href="https://www.handspeak.com/translate/37/">Don&#39;t Understand</a> (sentence page, no dictionary entry)</li>
-</ul></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>ASL Flashcards</title>
+<style>
+  :root { --bg:#f6f5f2; --card:#fff; --ink:#1d1d1f; --muted:#6b6b70; --line:#e2e0da; --accent:#2f6fde; --good:#2e8b57; --bad:#c2453b; --warn:#b7791f; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#151517; --card:#1f1f22; --ink:#f2f2f3; --muted:#a0a0a8; --line:#333338; --accent:#6b9cff; --good:#4fbf7f; --bad:#e2675d; --warn:#e0a84a; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--ink); }
+  main { max-width:760px; margin:0 auto; padding:16px 16px 48px; }
+  h1 { font-size:20px; margin:0; }
+  h2 { font-size:16px; margin:0 0 8px; }
+  header { display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; margin-bottom:16px; }
+  .controls { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  select, button, input { font:inherit; padding:8px 12px; border-radius:8px; border:1px solid var(--line); background:var(--card); color:var(--ink); }
+  select, button { cursor:pointer; }
+  button:hover { border-color:var(--accent); }
+  button:disabled { opacity:.5; cursor:default; }
+  button.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+  button.good { background:var(--good); border-color:var(--good); color:#fff; }
+  button.bad { background:var(--bad); border-color:var(--bad); color:#fff; }
+  button.small, input.small { font-size:13px; padding:4px 8px; }
+  button.link { border:none; background:none; color:var(--accent); padding:4px 6px; }
+  .progress { color:var(--muted); font-size:14px; margin-bottom:8px; display:flex; justify-content:space-between; }
+  .bar { height:4px; background:var(--line); border-radius:2px; overflow:hidden; margin-bottom:16px; }
+  .bar > div { height:100%; background:var(--good); transition:width .2s; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:24px; min-height:360px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; text-align:center; }
+  .word { font-size:40px; font-weight:600; letter-spacing:.01em; }
+  .hint { color:var(--muted); font-size:14px; }
+  video { width:100%; max-width:480px; border-radius:10px; background:#000; aspect-ratio:4/3; }
+  .actions { display:flex; gap:8px; justify-content:center; margin-top:16px; flex-wrap:wrap; }
+  .actions button { min-width:120px; }
+  a { color:var(--accent); }
+  .done { font-size:24px; font-weight:600; }
+  .keys { color:var(--muted); font-size:13px; text-align:center; margin-top:16px; }
+  kbd { border:1px solid var(--line); border-bottom-width:2px; border-radius:4px; padding:0 5px; font-size:12px; }
+  details.words { margin-top:32px; }
+  summary { cursor:pointer; color:var(--muted); }
+  ul.list { columns:3; padding-left:18px; font-size:14px; }
+  ul.list .known { color:var(--good); }
+  .variants { display:flex; gap:6px; flex-wrap:wrap; justify-content:center; }
+  .variants button { font-size:13px; padding:4px 10px; }
+  .variants button.active { background:var(--accent); border-color:var(--accent); color:#fff; }
+
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<main>
+
+  <!-- ============ PRACTICE ============ -->
+    <header>
+      <h1>ASL Flashcards</h1>
+      <div class="controls">
+        <label class="hint" for="mode">Mode</label>
+        <select id="mode">
+          <option value="word2sign">Word → recall the sign</option>
+          <option value="sign2word">Sign → recall the word</option>
+        </select>
+        <select id="pool">
+          <option value="all">All cards</option>
+          <option value="unknown">Only cards I don't know yet</option>
+        </select>
+        <button id="restart">Shuffle &amp; restart</button>
+      </div>
+    </header>
+
+    <div class="progress"><span id="count"></span><span id="score"></span></div>
+    <div class="bar"><div id="barFill"></div></div>
+
+    <section class="card" id="card">
+      <div class="word" id="word"></div>
+      <video id="video" controls loop muted playsinline preload="auto" referrerpolicy="no-referrer"></video>
+      <div class="variants" id="variants" hidden></div>
+      <div class="hint" id="prompt"></div>
+      <a id="source" target="_blank" rel="noopener noreferrer" hidden>Open on Handspeak ↗</a>
+    </section>
+
+    <div class="actions" id="flipActions">
+      <button class="primary" id="flip">Show answer</button>
+    </div>
+    <div class="actions" id="gradeActions" hidden>
+      <button class="bad" id="again">Again</button>
+      <button class="good" id="gotIt">Got it</button>
+    </div>
+    <div class="actions" id="doneActions" hidden>
+      <button class="primary" id="redoMissed">Study the ones I missed</button>
+      <button id="restart2">Start over</button>
+    </div>
+
+    <p class="keys"><kbd>Space</kbd> flip · <kbd>1</kbd> again · <kbd>2</kbd> got it · <kbd>R</kbd> replay video · <kbd>←</kbd> <kbd>→</kbd> other signs for the word</p>
+
+    <details class="words">
+      <summary>All words (green = marked known) · <a href="#" id="resetKnown">reset progress</a></summary>
+      <ul class="list" id="list"></ul>
+    </details>
+
+</main>
+
+<script src="words.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+
+/* Word list lives in words.js: signs are shown, extras are ignored. */
+const ALL_WORDS = (window.WORDS || [])
+  .filter(w => w.word && (w.signs || []).length)
+  .map(w => ({ word: w.word, page: w.page || '', signs: w.signs.map(([label, video]) => ({ label: label || w.word, video })) }));
+
+const KEY = 'asl-flashcards-known';
+const known = new Set(JSON.parse(localStorage.getItem(KEY) || '[]'));
+const saveKnown = () => localStorage.setItem(KEY, JSON.stringify([...known]));
+let WORDS = [], deck = [], idx = 0, flipped = false, missed = [], correct = 0, variant = 0;
+
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+function start(cards) {
+  WORDS = ALL_WORDS;
+  deck = shuffle([...(cards || ($('pool').value === 'unknown' ? WORDS.filter(w => !known.has(w.word)) : WORDS))]);
+  if (!deck.length) deck = shuffle([...WORDS]);
+  idx = 0; missed = []; correct = 0;
+  show();
+}
+
+function show() {
+  const done = idx >= deck.length;
+  $('flipActions').hidden = done;
+  $('gradeActions').hidden = true;
+  $('doneActions').hidden = !done;
+  $('count').textContent = done ? `${deck.length} of ${deck.length}` : `Card ${idx + 1} of ${deck.length}`;
+  $('score').textContent = `${correct} got · ${missed.length} again`;
+  $('barFill').style.width = (deck.length ? idx / deck.length * 100 : 0) + '%';
+  renderList();
+
+  const v = $('video');
+  if (done) {
+    v.hidden = true; v.removeAttribute('src'); v.load();
+    $('word').hidden = false;
+    $('word').innerHTML = `<span class="done">${deck.length ? 'Round done' : 'No words yet'}</span>`;
+    $('prompt').textContent = !deck.length ? 'Add some to words.js.' : missed.length ? `You marked ${missed.length} for another pass.` : 'You got every card. Nice.';
+    $('source').hidden = true; $('variants').hidden = true;
+    $('redoMissed').hidden = !missed.length;
+    return;
+  }
+
+  flipped = false;
+  const c = deck[idx], mode = $('mode').value;
+  $('word').textContent = c.word;
+  $('source').href = c.page;
+  $('source').hidden = true;
+  $('variants').hidden = true;
+  if (mode === 'word2sign') {
+    setVariant(0, false);
+    $('word').hidden = false; v.hidden = true; v.pause();
+    $('prompt').textContent = 'Make the sign, then check yourself.';
+  } else {
+    // Quiz on a random one of the word's signs
+    setVariant(Math.floor(Math.random() * c.signs.length));
+    $('word').hidden = true; v.hidden = false;
+    $('prompt').textContent = 'What does this sign mean?';
+  }
+}
+
+function flip() {
+  if (flipped || idx >= deck.length) return;
+  flipped = true;
+  const v = $('video');
+  $('word').hidden = false; v.hidden = false; v.currentTime = 0; v.play().catch(() => {});
+  const n = deck[idx].signs.length;
+  $('variants').hidden = n < 2;
+  $('prompt').textContent = n > 1 ? `Handspeak has ${n} signs for this word. Click to compare.` : '';
+  $('source').hidden = !deck[idx].page;
+  $('flipActions').hidden = true; $('gradeActions').hidden = false;
+}
+
+function setVariant(i, play = true) {
+  const signs = deck[idx].signs;
+  variant = (i + signs.length) % signs.length;
+  const v = $('video');
+  v.src = signs[variant].video;
+  if (play) v.play().catch(() => {});
+  $('variants').innerHTML = signs.map((s, j) =>
+    `<button data-i="${j}" class="${j === variant ? 'active' : ''}">${j + 1} · ${esc(s.label)}</button>`).join('');
+}
+
+function grade(ok) {
+  if (!flipped) return;
+  const c = deck[idx];
+  if (ok) { correct++; known.add(c.word); } else { missed.push(c); known.delete(c.word); }
+  saveKnown();
+  idx++; show();
+}
+
+function renderList() {
+  $('list').innerHTML = WORDS.map(w =>
+    `<li class="${known.has(w.word) ? 'known' : ''}"><a href="${esc(w.page)}" target="_blank" rel="noopener noreferrer" style="color:inherit">${esc(w.word)}</a>${w.signs.length > 1 ? ` <span class="hint">×${w.signs.length}</span>` : ''}</li>`).join('');
+}
+
+$('flip').onclick = flip;
+$('again').onclick = () => grade(false);
+$('gotIt').onclick = () => grade(true);
+$('restart').onclick = $('restart2').onclick = () => start();
+$('redoMissed').onclick = () => start(missed);
+$('mode').onchange = $('pool').onchange = () => start();
+$('resetKnown').onclick = e => { e.preventDefault(); known.clear(); saveKnown(); renderList(); };
+$('variants').onclick = e => { const b = e.target.closest('button'); if (b) setVariant(+b.dataset.i); };
+$('video').onerror = () => { if ($('video').getAttribute('src')) { $('prompt').textContent = 'Video failed to load. Use the Handspeak link.'; $('source').hidden = false; } };
+
+document.addEventListener('keydown', e => {
+  if (['SELECT', 'INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
+  if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (!flipped) flip(); }
+  else if (e.key === '1') grade(false);
+  else if (e.key === '2') grade(true);
+  else if (flipped && e.key === 'ArrowRight') setVariant(variant + 1);
+  else if (flipped && e.key === 'ArrowLeft') setVariant(variant - 1);
+  else if (e.key.toLowerCase() === 'r') { const v = $('video'); v.currentTime = 0; v.play().catch(() => {}); }
+});
+
+start();
+</script>
+</body>
+</html>
