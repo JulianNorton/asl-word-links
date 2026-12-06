@@ -5,7 +5,41 @@
 //   nmm    - optional non-manual marker held over the line (top, t, y/n, nod...)
 //   note   - optional note on how to sign it
 //   english - optional English meaning
+//
+// "signs" maps each sign in the gloss to its Handspeak page. In the Coffee tab, any sign
+// listed here becomes a link (lowercase add-ons like COFFEE-grounds or POUR-into, and "+",
+// still link to the main sign). Signs missing from the list just show as plain text.
 window.COFFEE = {
+  signs: {
+    "COFFEE":  "https://www.handspeak.com/word/415/",
+    "MAKE":    "https://www.handspeak.com/word/1331/",
+    "HOW":     "https://www.handspeak.com/word/1067/",
+    "FIRST":   "https://www.handspeak.com/word/801/",
+    "GET":     "https://www.handspeak.com/word/901/",
+    "CUP":     "https://www.handspeak.com/word/521/",
+    "WATER":   "https://www.handspeak.com/word/2360/",
+    "MACHINE": "https://www.handspeak.com/word/1328/",
+    "CL:C":    "https://www.handspeak.com/word/5855/",  // general CLASSIFIER page (no page for CL:C alone)
+    "POUR":    "https://www.handspeak.com/word/1690/",
+    "FILTER":  "https://www.handspeak.com/word/10123/",
+    "PUT-IN":  "https://www.handspeak.com/word/248/",   // INSERT: "to put or fit something into another thing"
+    "SCOOP":   "https://www.handspeak.com/word/8631/",
+    "TURN-ON": "https://www.handspeak.com/word/1798/",  // make an electronic device start working
+    "WAIT":    "https://www.handspeak.com/word/2341/",
+    "FEW":     "https://www.handspeak.com/word/780/",
+    "MINUTE":  "https://www.handspeak.com/word/1392/",
+    "SMELL":   "https://www.handspeak.com/word/1997/",
+    "GOOD":    "https://www.handspeak.com/word/926/",
+    "HOLD":    "https://www.handspeak.com/word/1043/",
+    "YOU":     "https://www.handspeak.com/word/2448/",
+    "WANT":    "https://www.handspeak.com/word/2347/",
+    "MILK":    "https://www.handspeak.com/word/1382/",
+    "SUGAR":   "https://www.handspeak.com/word/2111/",
+    "STIR":    "https://www.handspeak.com/word/4170/",
+    "FINISH":  "https://www.handspeak.com/word/795/",
+    "READY":   "https://www.handspeak.com/word/4205/",
+    "DRINK":   "https://www.handspeak.com/word/627/",
+  },
   title: "How to make coffee",
   steps: [
     { title: "Introduce the topic", lines: [

@@ -71,6 +71,9 @@
   .quiz .step:not(.revealed) { cursor:pointer; }
   .quiz .step:not(.revealed) h2::after { content:" · tap to show the signs"; font-weight:400; }
   .no-english .english { display:none; }
+  a.sign { color:inherit; text-decoration:underline; text-decoration-color:var(--accent); text-decoration-thickness:2px; text-underline-offset:4px; }
+  a.sign:hover { color:var(--accent); }
+  .no-links a.sign { pointer-events:none; text-decoration:none; }
 
   [hidden] { display:none !important; }
 </style>
@@ -141,6 +144,7 @@
       <div class="controls">
         <label class="hint"><input type="checkbox" id="quizMode"> Quiz me (hide the signs)</label>
         <label class="hint"><input type="checkbox" id="showEnglish" checked> Show English</label>
+        <label class="hint"><input type="checkbox" id="showLinks" checked> Sign links</label>
       </div>
     </header>
     <ol class="steps" id="steps"></ol>
@@ -148,7 +152,7 @@
       <div class="hint">Full sequence in one block</div>
       <div id="fullSeq"></div>
     </div>
-    <p class="legend">The line over a phrase is a non-manual marker held while signing it: <b>top</b> topic, <b>t</b> topicalization, <b>y/n</b> yes/no question (eyebrows up), <b>nod</b> head nod. <b>CL:C</b> is a C-handshape classifier. <b>+</b> means repeat the sign.</p>
+    <p class="legend">The line over a phrase is a non-manual marker held while signing it: <b>top</b> topic, <b>t</b> topicalization, <b>y/n</b> yes/no question (eyebrows up), <b>nod</b> head nod. <b>CL:C</b> is a C-handshape classifier. <b>+</b> means repeat the sign. Underlined signs open their Handspeak page with the sign video.</p>
   </section>
 </main>
 
@@ -273,6 +277,20 @@ document.addEventListener('keydown', e => {
 });
 
 /* =================== COFFEE STEPS =================== */
+// Turn gloss text into HTML, linking each sign that has a Handspeak page in COFFEE.signs.
+// The core sign is the uppercase part: COFFEE-grounds -> COFFEE, SCOOP+ -> SCOOP, CL:C stays CL:C.
+function glossHTML(text) {
+  const signs = (window.COFFEE && window.COFFEE.signs) || {};
+  let out = '', last = 0;
+  for (const m of text.matchAll(/CL:[A-Z]|[A-Z]+(?:-[A-Z]+)*/g)) {
+    const url = signs[m[0]];
+    out += esc(text.slice(last, m.index));
+    out += url ? `<a class="sign" href="${esc(url)}" target="_blank" rel="noopener noreferrer" title="${esc(m[0])} on Handspeak">${esc(m[0])}</a>` : esc(m[0]);
+    last = m.index + m[0].length;
+  }
+  return out + esc(text.slice(last));
+}
+
 function renderCoffee() {
   const C = window.COFFEE; if (!C) return;
   $('coffeeTitle').textContent = C.title;
@@ -281,13 +299,14 @@ function renderCoffee() {
       <h2>${esc(s.title)}</h2>
       ${s.lines.map(l => `
         <div class="line">
-          <span class="gloss${l.nmm ? ' has-nmm' : ''}">${l.nmm ? `<span class="nmm">${esc(l.nmm)}</span>` : ''}${esc(l.gloss)}</span>${l.note ? `<span class="note">(${esc(l.note)})</span>` : ''}
+          <span class="gloss${l.nmm ? ' has-nmm' : ''}">${l.nmm ? `<span class="nmm">${esc(l.nmm)}</span>` : ''}${glossHTML(l.gloss)}</span>${l.note ? `<span class="note">(${esc(l.note)})</span>` : ''}
           ${l.english ? `<div class="english">${esc(l.english)}</div>` : ''}
         </div>`).join('')}
     </li>`).join('');
-  $('fullSeq').innerHTML = C.full.map(t => `<p>${esc(t)}</p>`).join('');
+  $('fullSeq').innerHTML = C.full.map(t => `<p>${glossHTML(t)}</p>`).join('');
 }
-$('steps').onclick = e => { const s = e.target.closest('.step'); if (s) s.classList.toggle('revealed'); };
+$('steps').onclick = e => { if (e.target.closest('a')) return; const s = e.target.closest('.step'); if (s) s.classList.toggle('revealed'); };
+$('showLinks').onchange = () => $('coffeeView').classList.toggle('no-links', !$('showLinks').checked);
 $('quizMode').onchange = () => { $('steps').classList.toggle('quiz', $('quizMode').checked); $('steps').querySelectorAll('.revealed').forEach(s => s.classList.remove('revealed')); };
 $('showEnglish').onchange = () => $('coffeeView').classList.toggle('no-english', !$('showEnglish').checked);
 
