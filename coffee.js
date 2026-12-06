@@ -34,9 +34,11 @@ window.COFFEE = {
     "FINISH":  "https://www.handspeak.com/word/795/",
     "CL:S":    "https://www.handspeak.com/word/5855/",  // general CLASSIFIER page (no page for CL:S alone)
     "SLOW":    "https://www.handspeak.com/word/1992/",
+    "CARAFE":  "https://www.handspeak.com/word/4662/",  // second sign on the GLASS page: "glass, carafe" (glass container)
     "CUP":     "https://www.handspeak.com/word/521/",
     "DRINK":   "https://www.handspeak.com/word/627/",
-    // Not linked on purpose: FRENCH-PRESS and GRINDER have no Handspeak entry, and
+    // Not linked on purpose: FRENCH-PRESS and GRINDER have no Handspeak entry (FRENCH-PRESS is
+    // fingerspelled once to name the topic, then CARAFE is used for its glass jug), and
     // Handspeak's PLUNGER is the drain plunger, so the press's plunger is a classifier (CL:S).
   },
   title: "How to make French press coffee",
@@ -45,8 +47,8 @@ window.COFFEE = {
       { nmm: "top", gloss: "fs-FRENCH-PRESS COFFEE, MAKE HOW?", english: "French press coffee, how do you make it?" },
     ]},
     { title: "Gather supplies", lines: [
-      { gloss: "FIRST, GET-supplies: COFFEE fs-BEAN, GRIND MACHINE, fs-FRENCH-PRESS, WATER BOIL",
-        note: "GRIND MACHINE = grinder",
+      { gloss: "FIRST, GET-supplies: COFFEE fs-BEAN, GRIND MACHINE, CARAFE, WATER BOIL",
+        note: "GRIND MACHINE = grinder; CARAFE = the French press's glass jug",
         english: "First, get your supplies: coffee beans, a grinder, the French press and boiling water." },
     ]},
     { title: "Grind the beans", lines: [
@@ -54,11 +56,11 @@ window.COFFEE = {
       { gloss: "MACHINE TURN-ON, GRIND", english: "Put the beans in the grinder and grind them." },
     ]},
     { title: "Put the grounds in the press", lines: [
-      { gloss: "COFFEE-grounds PUT-IN fs-FRENCH-PRESS", english: "Put the coffee grounds in the French press." },
+      { gloss: "COFFEE-grounds PUT-IN CARAFE", english: "Put the coffee grounds in the French press." },
     ]},
     { title: "Pour in the boiling water", lines: [
       { nmm: "t", gloss: "WATER BOIL" },
-      { gloss: "POUR-into fs-FRENCH-PRESS", english: "Pour the boiling water into the French press." },
+      { gloss: "POUR-into CARAFE", english: "Pour the boiling water into the French press." },
     ]},
     { title: "Set a timer and wait 3½ minutes", lines: [
       { gloss: "TIMER 3-MINUTE HALF, START",
@@ -79,10 +81,10 @@ window.COFFEE = {
   ],
   // Full sequence in one block
   full: [
-    "FIRST, GET-supplies: COFFEE fs-BEAN, GRIND MACHINE, fs-FRENCH-PRESS, WATER BOIL.",
+    "FIRST, GET-supplies: COFFEE fs-BEAN, GRIND MACHINE, CARAFE, WATER BOIL.",
     "fs-BEAN PUT-IN GRIND MACHINE. GRIND.",
-    "COFFEE-grounds PUT-IN fs-FRENCH-PRESS.",
-    "WATER BOIL POUR-into fs-FRENCH-PRESS.",
+    "COFFEE-grounds PUT-IN CARAFE.",
+    "WATER BOIL POUR-into CARAFE.",
     "TIMER 3-MINUTE HALF, START. WAIT.",
     "TIMER FINISH. CL:S PUSH-DOWN SLOW.",
     "COFFEE POUR-into CUP. DRINK.",
