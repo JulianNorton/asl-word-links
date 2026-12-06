@@ -74,6 +74,7 @@
   a.sign { color:inherit; text-decoration:underline; text-decoration-color:var(--accent); text-decoration-thickness:2px; text-underline-offset:4px; }
   a.sign:hover { color:var(--accent); }
   .no-links a.sign { pointer-events:none; text-decoration:none; }
+  .tok { white-space:nowrap; }
 
   [hidden] { display:none !important; }
 </style>
@@ -84,7 +85,7 @@
     <h1>ASL practice</h1>
     <nav class="tabs" role="tablist">
       <button id="tabCards" role="tab" class="active">Flashcards</button>
-      <button id="tabCoffee" role="tab">Coffee steps</button>
+      <button id="tabCoffee" role="tab">French press</button>
     </nav>
   </div>
 
@@ -152,7 +153,7 @@
       <div class="hint">Full sequence in one block</div>
       <div id="fullSeq"></div>
     </div>
-    <p class="legend">The line over a phrase is a non-manual marker held while signing it: <b>top</b> topic, <b>t</b> topicalization, <b>y/n</b> yes/no question (eyebrows up), <b>nod</b> head nod. <b>CL:C</b> is a C-handshape classifier. <b>+</b> means repeat the sign. Underlined signs open their Handspeak page with the sign video.</p>
+    <p class="legend">The line over a phrase is a non-manual marker held while signing it: <b>top</b> topic, <b>t</b> topicalization. <b>fs-</b> means fingerspell. <b>#SEC</b> is a fingerspelled loan sign. <b>CL:S</b> is an S-handshape (fist) classifier. <b>3-MINUTE</b> is one sign with the number built in. Underlined signs open their Handspeak page with the sign video.</p>
   </section>
 </main>
 
@@ -282,11 +283,15 @@ document.addEventListener('keydown', e => {
 function glossHTML(text) {
   const signs = (window.COFFEE && window.COFFEE.signs) || {};
   let out = '', last = 0;
-  for (const m of text.matchAll(/CL:[A-Z]|[A-Z]+(?:-[A-Z]+)*/g)) {
-    const url = signs[m[0]];
+  // Each match: optional fs-/# prefix, the core sign, optional lowercase add-on and "+".
+  // The whole token stays on one line; only the core sign is linked.
+  for (const m of text.matchAll(/(fs-|#|\d+-)?(CL:[A-Z]|[A-Z]+(?:-[A-Z]+)*)((?:-[a-z]+)?\+*)/g)) {
+    const [whole, pre = '', core, post = ''] = m;
+    const url = signs[core];
     out += esc(text.slice(last, m.index));
-    out += url ? `<a class="sign" href="${esc(url)}" target="_blank" rel="noopener noreferrer" title="${esc(m[0])} on Handspeak">${esc(m[0])}</a>` : esc(m[0]);
-    last = m.index + m[0].length;
+    const coreHTML = url ? `<a class="sign" href="${esc(url)}" target="_blank" rel="noopener noreferrer" title="${esc(core)} on Handspeak">${esc(core)}</a>` : esc(core);
+    out += `<span class="tok">${esc(pre)}${coreHTML}${esc(post)}</span>`;
+    last = m.index + whole.length;
   }
   return out + esc(text.slice(last));
 }

@@ -1,14 +1,15 @@
-// "How to make coffee" in ASL gloss, shown in the Coffee tab.
+// "How to make French press coffee" in ASL gloss, shown in the French press tab.
 //
 // Each step has a title and one or more lines. A line has:
-//   gloss  - the signs, in gloss
-//   nmm    - optional non-manual marker held over the line (top, t, y/n, nod...)
-//   note   - optional note on how to sign it
+//   gloss   - the signs, in gloss
+//   nmm     - optional non-manual marker held over the line (top, t, y/n, nod...)
+//   note    - optional note on how to sign it
 //   english - optional English meaning
 //
-// "signs" maps each sign in the gloss to its Handspeak page. In the Coffee tab, any sign
-// listed here becomes a link (lowercase add-ons like COFFEE-grounds or POUR-into, and "+",
-// still link to the main sign). Signs missing from the list just show as plain text.
+// "signs" maps each sign in the gloss to its Handspeak page. In the tab, any sign listed
+// here becomes a link (lowercase add-ons like COFFEE-grounds or POUR-into, "+", and the
+// "fs-" fingerspelling prefix still link to the main sign). Signs missing from the list,
+// like the fingerspelled FRENCH-PRESS, show as plain text.
 window.COFFEE = {
   signs: {
     "COFFEE":  "https://www.handspeak.com/word/415/",
@@ -16,72 +17,74 @@ window.COFFEE = {
     "HOW":     "https://www.handspeak.com/word/1067/",
     "FIRST":   "https://www.handspeak.com/word/801/",
     "GET":     "https://www.handspeak.com/word/901/",
-    "CUP":     "https://www.handspeak.com/word/521/",
-    "WATER":   "https://www.handspeak.com/word/2360/",
+    "BEAN":    "https://www.handspeak.com/word/7494/",  // Handspeak fingerspells BEAN
+    "GRIND":   "https://www.handspeak.com/word/7393/",
     "MACHINE": "https://www.handspeak.com/word/1328/",
-    "CL:C":    "https://www.handspeak.com/word/5855/",  // general CLASSIFIER page (no page for CL:C alone)
-    "POUR":    "https://www.handspeak.com/word/1690/",
-    "FILTER":  "https://www.handspeak.com/word/10123/",
+    "WATER":   "https://www.handspeak.com/word/2360/",
+    "BOIL":    "https://www.handspeak.com/word/6165/",
     "PUT-IN":  "https://www.handspeak.com/word/248/",   // INSERT: "to put or fit something into another thing"
-    "SCOOP":   "https://www.handspeak.com/word/8631/",
     "TURN-ON": "https://www.handspeak.com/word/1798/",  // make an electronic device start working
-    "WAIT":    "https://www.handspeak.com/word/2341/",
-    "FEW":     "https://www.handspeak.com/word/780/",
+    "POUR":    "https://www.handspeak.com/word/1690/",
+    "TIMER":   "https://www.handspeak.com/word/8750/",
     "MINUTE":  "https://www.handspeak.com/word/1392/",
-    "SMELL":   "https://www.handspeak.com/word/1997/",
-    "GOOD":    "https://www.handspeak.com/word/926/",
-    "HOLD":    "https://www.handspeak.com/word/1043/",
-    "YOU":     "https://www.handspeak.com/word/2448/",
-    "WANT":    "https://www.handspeak.com/word/2347/",
-    "MILK":    "https://www.handspeak.com/word/1382/",
-    "SUGAR":   "https://www.handspeak.com/word/2111/",
-    "STIR":    "https://www.handspeak.com/word/4170/",
+    "HALF":    "https://www.handspeak.com/word/971/",
+    "SEC":     "https://www.handspeak.com/word/1905/",  // second (time), a fingerspelled loan sign #SEC
+    "START":   "https://www.handspeak.com/word/2069/",
+    "WAIT":    "https://www.handspeak.com/word/2341/",
     "FINISH":  "https://www.handspeak.com/word/795/",
-    "READY":   "https://www.handspeak.com/word/4205/",
+    "CL:S":    "https://www.handspeak.com/word/5855/",  // general CLASSIFIER page (no page for CL:S alone)
+    "SLOW":    "https://www.handspeak.com/word/1992/",
+    "CUP":     "https://www.handspeak.com/word/521/",
     "DRINK":   "https://www.handspeak.com/word/627/",
+    // Not linked on purpose: FRENCH-PRESS and GRINDER have no Handspeak entry, and
+    // Handspeak's PLUNGER is the drain plunger, so the press's plunger is a classifier (CL:S).
   },
-  title: "How to make coffee",
+  title: "How to make French press coffee",
   steps: [
     { title: "Introduce the topic", lines: [
-      { nmm: "top", gloss: "COFFEE MAKE, HOW?", english: "Coffee, making it, how?" },
+      { nmm: "top", gloss: "fs-FRENCH-PRESS COFFEE, MAKE HOW?", english: "French press coffee, how do you make it?" },
     ]},
     { title: "Gather supplies", lines: [
-      { gloss: "FIRST, GET-supplies: CUP, COFFEE-grounds, WATER, MACHINE" },
+      { gloss: "FIRST, GET-supplies: COFFEE fs-BEAN, GRIND MACHINE, fs-FRENCH-PRESS, WATER BOIL",
+        note: "GRIND MACHINE = grinder",
+        english: "First, get your supplies: coffee beans, a grinder, the French press and boiling water." },
     ]},
-    { title: "Fill the water", lines: [
-      { gloss: "WATER, CL:C POUR-into MACHINE", note: "CL:C = hold container" },
+    { title: "Grind the beans", lines: [
+      { gloss: "COFFEE fs-BEAN PUT-IN GRIND MACHINE" },
+      { gloss: "MACHINE TURN-ON, GRIND", english: "Put the beans in the grinder and grind them." },
     ]},
-    { title: "Add the coffee", lines: [
-      { gloss: "FILTER PUT-IN" },
-      { gloss: "COFFEE-grounds SCOOP+ PUT-IN", note: "2 SCOOP" },
+    { title: "Put the grounds in the press", lines: [
+      { gloss: "COFFEE-grounds PUT-IN fs-FRENCH-PRESS", english: "Put the coffee grounds in the French press." },
     ]},
-    { title: "Start the machine", lines: [
-      { gloss: "MACHINE TURN-ON" },
+    { title: "Pour in the boiling water", lines: [
+      { nmm: "t", gloss: "WATER BOIL" },
+      { gloss: "POUR-into fs-FRENCH-PRESS", english: "Pour the boiling water into the French press." },
+    ]},
+    { title: "Set a timer and wait 3½ minutes", lines: [
+      { gloss: "TIMER 3-MINUTE HALF, START",
+        note: "3-MINUTE is one sign: MINUTE made with a 3 handshape",
+        english: "Set a timer for three and a half minutes." },
+      { gloss: "or: TIMER 3-MINUTE 30 #SEC, START", note: "same thing, as 3 minutes 30 seconds" },
       { gloss: "WAIT", note: "hold the sign, wiggle fingers" },
     ]},
-    { title: "Wait while it brews", lines: [
-      { nmm: "t", gloss: "FEW MINUTE WAIT, SMELL GOOD" },
+    { title: "Push the plunger down", lines: [
+      { gloss: "TIMER FINISH" },
+      { gloss: "CL:S PUSH-DOWN SLOW",
+        note: "CL:S = fist gripping the plunger knob, pressed straight down",
+        english: "When the timer goes off, slowly push the plunger down." },
     ]},
-    { title: "Pour", lines: [
-      { gloss: "CL:C HOLD", note: "CL:C = cup" },
-      { gloss: "COFFEE POUR-into CUP" },
-    ]},
-    { title: "Add extras (a yes/no question)", lines: [
-      { nmm: "y/n", gloss: "YOU WANT MILK SUGAR?", note: "eyebrows up" },
-      { nmm: "nod", gloss: "MILK PUT-IN, STIR", note: "the answer" },
-    ]},
-    { title: "Finish", lines: [
-      { gloss: "FINISH. COFFEE READY. DRINK" },
+    { title: "Pour and drink", lines: [
+      { gloss: "COFFEE POUR-into CUP. DRINK" },
     ]},
   ],
   // Full sequence in one block
   full: [
-    "FIRST, GET-supplies: CUP, COFFEE-grounds, WATER, MACHINE.",
-    "WATER POUR-into MACHINE.",
-    "FILTER PUT-IN. COFFEE-grounds SCOOP+ PUT-IN.",
-    "MACHINE TURN-ON. WAIT.",
-    "FINISH-brewing. COFFEE POUR-into CUP.",
-    "MILK SUGAR PUT-IN, STIR.",
-    "FINISH. DRINK.",
+    "FIRST, GET-supplies: COFFEE fs-BEAN, GRIND MACHINE, fs-FRENCH-PRESS, WATER BOIL.",
+    "fs-BEAN PUT-IN GRIND MACHINE. GRIND.",
+    "COFFEE-grounds PUT-IN fs-FRENCH-PRESS.",
+    "WATER BOIL POUR-into fs-FRENCH-PRESS.",
+    "TIMER 3-MINUTE HALF, START. WAIT.",
+    "TIMER FINISH. CL:S PUSH-DOWN SLOW.",
+    "COFFEE POUR-into CUP. DRINK.",
   ],
 };
