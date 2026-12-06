@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>ASL Flashcards</title>
+<title>ASL practice</title>
 <style>
   :root { --bg:#f6f5f2; --card:#fff; --ink:#1d1d1f; --muted:#6b6b70; --line:#e2e0da; --accent:#2f6fde; --good:#2e8b57; --bad:#c2453b; --warn:#b7791f; }
   @media (prefers-color-scheme: dark) {
@@ -47,15 +47,48 @@
   .variants button { font-size:13px; padding:4px 10px; }
   .variants button.active { background:var(--accent); border-color:var(--accent); color:#fff; }
 
+  /* Tabs */
+  .topbar { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:16px; border-bottom:1px solid var(--line); }
+  .tabs { display:flex; gap:4px; }
+  .tabs button { border:none; border-bottom:2px solid transparent; border-radius:0; background:none; padding:10px 14px; color:var(--muted); }
+  .tabs button.active { color:var(--ink); border-bottom-color:var(--accent); font-weight:600; }
+
+  /* Coffee steps */
+  .steps { list-style:none; padding:0; margin:0; counter-reset:step; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin-bottom:10px; counter-increment:step; }
+  .step h2 { font-size:15px; margin:0 0 10px; color:var(--muted); font-weight:600; }
+  .step h2::before { content: counter(step) ". "; color:var(--accent); }
+  .line { margin:6px 0 10px; }
+  .gloss { font-size:20px; font-weight:600; letter-spacing:.03em; display:inline-block; }
+  .gloss.has-nmm { border-top:2px solid var(--accent); padding-top:2px; margin-top:16px; position:relative; }
+  .nmm { position:absolute; top:-19px; left:0; font-size:12px; font-weight:600; color:var(--accent); letter-spacing:0; font-style:italic; }
+  .note { color:var(--muted); font-size:14px; margin-left:8px; }
+  .english { color:var(--muted); font-size:14px; font-style:italic; }
+  .full { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin-top:20px; }
+  .full p { margin:4px 0; font-weight:600; letter-spacing:.03em; }
+  .legend { font-size:13px; color:var(--muted); margin-top:16px; }
+  .quiz .step:not(.revealed) .line > *:not(.english) { visibility:hidden; }
+  .quiz .step:not(.revealed) { cursor:pointer; }
+  .quiz .step:not(.revealed) h2::after { content:" · tap to show the signs"; font-weight:400; }
+  .no-english .english { display:none; }
+
   [hidden] { display:none !important; }
 </style>
 </head>
 <body>
 <main>
+  <div class="topbar">
+    <h1>ASL practice</h1>
+    <nav class="tabs" role="tablist">
+      <button id="tabCards" role="tab" class="active">Flashcards</button>
+      <button id="tabCoffee" role="tab">Coffee steps</button>
+    </nav>
+  </div>
 
-  <!-- ============ PRACTICE ============ -->
+  <!-- ============ FLASHCARDS ============ -->
+  <section id="cardsView">
     <header>
-      <h1>ASL Flashcards</h1>
+      <span></span>
       <div class="controls">
         <label class="hint" for="mode">Mode</label>
         <select id="mode">
@@ -99,10 +132,28 @@
       <summary>All words (green = marked known) · <a href="#" id="resetKnown">reset progress</a></summary>
       <ul class="list" id="list"></ul>
     </details>
+  </section>
 
+  <!-- ============ COFFEE STEPS ============ -->
+  <section id="coffeeView" hidden>
+    <header>
+      <h2 id="coffeeTitle" style="margin:0;font-size:18px"></h2>
+      <div class="controls">
+        <label class="hint"><input type="checkbox" id="quizMode"> Quiz me (hide the signs)</label>
+        <label class="hint"><input type="checkbox" id="showEnglish" checked> Show English</label>
+      </div>
+    </header>
+    <ol class="steps" id="steps"></ol>
+    <div class="full">
+      <div class="hint">Full sequence in one block</div>
+      <div id="fullSeq"></div>
+    </div>
+    <p class="legend">The line over a phrase is a non-manual marker held while signing it: <b>top</b> topic, <b>t</b> topicalization, <b>y/n</b> yes/no question (eyebrows up), <b>nod</b> head nod. <b>CL:C</b> is a C-handshape classifier. <b>+</b> means repeat the sign.</p>
+  </section>
 </main>
 
 <script src="words.js"></script>
+<script src="coffee.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
@@ -212,7 +263,7 @@ $('variants').onclick = e => { const b = e.target.closest('button'); if (b) setV
 $('video').onerror = () => { if ($('video').getAttribute('src')) { $('prompt').textContent = 'Video failed to load. Use the Handspeak link.'; $('source').hidden = false; } };
 
 document.addEventListener('keydown', e => {
-  if (['SELECT', 'INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
+  if ($('cardsView').hidden || ['SELECT', 'INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
   if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (!flipped) flip(); }
   else if (e.key === '1') grade(false);
   else if (e.key === '2') grade(true);
@@ -221,7 +272,40 @@ document.addEventListener('keydown', e => {
   else if (e.key.toLowerCase() === 'r') { const v = $('video'); v.currentTime = 0; v.play().catch(() => {}); }
 });
 
+/* =================== COFFEE STEPS =================== */
+function renderCoffee() {
+  const C = window.COFFEE; if (!C) return;
+  $('coffeeTitle').textContent = C.title;
+  $('steps').innerHTML = C.steps.map(s => `
+    <li class="step">
+      <h2>${esc(s.title)}</h2>
+      ${s.lines.map(l => `
+        <div class="line">
+          <span class="gloss${l.nmm ? ' has-nmm' : ''}">${l.nmm ? `<span class="nmm">${esc(l.nmm)}</span>` : ''}${esc(l.gloss)}</span>${l.note ? `<span class="note">(${esc(l.note)})</span>` : ''}
+          ${l.english ? `<div class="english">${esc(l.english)}</div>` : ''}
+        </div>`).join('')}
+    </li>`).join('');
+  $('fullSeq').innerHTML = C.full.map(t => `<p>${esc(t)}</p>`).join('');
+}
+$('steps').onclick = e => { const s = e.target.closest('.step'); if (s) s.classList.toggle('revealed'); };
+$('quizMode').onchange = () => { $('steps').classList.toggle('quiz', $('quizMode').checked); $('steps').querySelectorAll('.revealed').forEach(s => s.classList.remove('revealed')); };
+$('showEnglish').onchange = () => $('coffeeView').classList.toggle('no-english', !$('showEnglish').checked);
+
+/* =================== TABS =================== */
+function showTab(name) {
+  $('cardsView').hidden = name !== 'cards';
+  $('coffeeView').hidden = name !== 'coffee';
+  $('tabCards').classList.toggle('active', name === 'cards');
+  $('tabCoffee').classList.toggle('active', name === 'coffee');
+  if (name !== 'cards') $('video').pause();
+  history.replaceState(null, '', name === 'cards' ? location.pathname : '#coffee');
+}
+$('tabCards').onclick = () => showTab('cards');
+$('tabCoffee').onclick = () => showTab('coffee');
+
+renderCoffee();
 start();
+showTab(location.hash === '#coffee' ? 'coffee' : 'cards');
 </script>
 </body>
 </html>
