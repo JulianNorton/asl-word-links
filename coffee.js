@@ -8,11 +8,16 @@
 //
 // "signs" maps each sign in the gloss to its Handspeak page. In the tab, any sign listed
 // here becomes a link (lowercase add-ons like COFFEE-grounds or POUR-into, "+", and the
-// "fs-" fingerspelling prefix still link to the main sign). Signs missing from the list,
-// like the fingerspelled FRENCH-PRESS, show as plain text.
+// "fs-" fingerspelling prefix still link to the main sign). Signs missing from the list
+// show as plain text.
+//
+// FRENCH PRESS: FRENCH^CL:C-plunger. Sign FRENCH, then a C hand on the non-dominant side
+// (the glass jug) with the dominant hand pushing a plunger down into it. Suggested by a Deaf
+// signer who has made French press coffee for about 20 years.
 window.COFFEE = {
   signs: {
     "COFFEE":  "https://www.handspeak.com/word/415/",
+    "FRENCH":  "https://www.handspeak.com/word/4105/",  // same sign as FRANCE
     "MAKE":    "https://www.handspeak.com/word/1331/",
     "HOW":     "https://www.handspeak.com/word/1067/",
     "FIRST":   "https://www.handspeak.com/word/801/",
@@ -32,23 +37,23 @@ window.COFFEE = {
     "START":   "https://www.handspeak.com/word/2069/",
     "WAIT":    "https://www.handspeak.com/word/2341/",
     "FINISH":  "https://www.handspeak.com/word/795/",
+    "CL:C":    "https://www.handspeak.com/word/5855/",  // general CLASSIFIER page (no page for CL:C alone)
     "CL:S":    "https://www.handspeak.com/word/5855/",  // general CLASSIFIER page (no page for CL:S alone)
     "SLOW":    "https://www.handspeak.com/word/1992/",
-    "CARAFE":  "https://www.handspeak.com/word/4662/",  // second sign on the GLASS page: "glass, carafe" (glass container)
     "CUP":     "https://www.handspeak.com/word/521/",
     "DRINK":   "https://www.handspeak.com/word/627/",
-    // Not linked on purpose: FRENCH-PRESS and GRINDER have no Handspeak entry (FRENCH-PRESS is
-    // fingerspelled once to name the topic, then CARAFE is used for its glass jug), and
+    // Not linked on purpose: GRINDER has no Handspeak entry, and
     // Handspeak's PLUNGER is the drain plunger, so the press's plunger is a classifier (CL:S).
   },
   title: "How to make French press coffee",
   steps: [
     { title: "Introduce the topic", lines: [
-      { nmm: "top", gloss: "fs-FRENCH-PRESS COFFEE, MAKE HOW?", english: "French press coffee, how do you make it?" },
+      { nmm: "top", gloss: "FRENCH^CL:C-plunger COFFEE, MAKE HOW?", english: "French press coffee, how do you make it?" },
+      { gloss: "FRENCH^CL:C-plunger", note: "French press: sign FRENCH, then C hand on your non-dominant side (the jug), dominant hand pushes the plunger down into it" },
     ]},
     { title: "Gather supplies", lines: [
-      { gloss: "FIRST, GET-supplies: COFFEE fs-BEAN, GRIND MACHINE, CARAFE, WATER BOIL",
-        note: "GRIND MACHINE = grinder; CARAFE = the French press's glass jug",
+      { gloss: "FIRST, GET-supplies: COFFEE fs-BEAN, GRIND MACHINE, FRENCH^CL:C-plunger, WATER BOIL",
+        note: "GRIND MACHINE = grinder",
         english: "First, get your supplies: coffee beans, a grinder, the French press and boiling water." },
     ]},
     { title: "Grind the beans", lines: [
@@ -56,11 +61,11 @@ window.COFFEE = {
       { gloss: "MACHINE TURN-ON, GRIND", english: "Put the beans in the grinder and grind them." },
     ]},
     { title: "Put the grounds in the press", lines: [
-      { gloss: "COFFEE-grounds PUT-IN CARAFE", english: "Put the coffee grounds in the French press." },
+      { gloss: "COFFEE-grounds PUT-IN FRENCH^CL:C-plunger", english: "Put the coffee grounds in the French press." },
     ]},
     { title: "Pour in the boiling water", lines: [
       { nmm: "t", gloss: "WATER BOIL" },
-      { gloss: "POUR-into CARAFE", english: "Pour the boiling water into the French press." },
+      { gloss: "POUR-into FRENCH^CL:C-plunger", english: "Pour the boiling water into the French press." },
     ]},
     { title: "Set a timer and wait 3½ minutes", lines: [
       { gloss: "TIMER 3-MINUTE HALF, START",
@@ -81,10 +86,10 @@ window.COFFEE = {
   ],
   // Full sequence in one block
   full: [
-    "FIRST, GET-supplies: COFFEE fs-BEAN, GRIND MACHINE, CARAFE, WATER BOIL.",
+    "FIRST, GET-supplies: COFFEE fs-BEAN, GRIND MACHINE, FRENCH^CL:C-plunger, WATER BOIL.",
     "fs-BEAN PUT-IN GRIND MACHINE. GRIND.",
-    "COFFEE-grounds PUT-IN CARAFE.",
-    "WATER BOIL POUR-into CARAFE.",
+    "COFFEE-grounds PUT-IN FRENCH^CL:C-plunger.",
+    "WATER BOIL POUR-into FRENCH^CL:C-plunger.",
     "TIMER 3-MINUTE HALF, START. WAIT.",
     "TIMER FINISH. CL:S PUSH-DOWN SLOW.",
     "COFFEE POUR-into CUP. DRINK.",
